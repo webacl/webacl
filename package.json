@@ -1,0 +1,41 @@
+{
+  "name": "webacl",
+  "version": "0.0.1",
+  "description": "chmod for Solid Web Access Control — manage .acl files from the command line",
+  "type": "module",
+  "exports": "./index.js",
+  "bin": {
+    "webacl": "./cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "solid",
+    "webacl",
+    "acl",
+    "wac",
+    "chmod",
+    "cli",
+    "linked-data",
+    "rdf"
+  ],
+  "homepage": "https://webacl.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webacl/webacl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webacl/webacl/issues"
+  },
+  "author": "WebACL contributors",
+  "license": "AGPL-3.0"
+}
