@@ -1,16 +1,17 @@
 {
   "name": "wchmod",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "chmod for Solid Web Access Control — manage .acl files from the command line",
   "type": "module",
   "exports": "./index.js",
   "bin": {
-    "webacl": "./cli.js"
+    "wchmod": "./cli.js"
   },
   "files": [
     "index.js",
     "cli.js",
-    "lib/"
+    "lib/",
+    "SKILL.md"
   ],
   "scripts": {
     "test": "node --test test/*.test.js"

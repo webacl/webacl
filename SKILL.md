@@ -1,4 +1,4 @@
-# webacl — chmod for Solid Web Access Control
+# wchmod — chmod for Solid Web Access Control
 
 Manage `.acl` files from the command line or programmatically. Zero dependencies.
 
@@ -6,19 +6,19 @@ Manage `.acl` files from the command line or programmatically. Zero dependencies
 
 ```bash
 # Grant public read access to a file
-npx webacl +r public ./resource.ttl
+npx wchmod +r public ./resource.ttl
 
 # Grant an agent read+write
-npx webacl +rw https://alice.pod/card#me ./resource.ttl
+npx wchmod +rw https://alice.pod/card#me ./resource.ttl
 
 # Revoke public write
-npx webacl -w public ./resource.ttl
+npx wchmod -w public ./resource.ttl
 
 # List current ACL
-npx webacl ls ./resource.ttl
+npx wchmod ls ./resource.ttl
 
 # Create initial .acl with owner
-npx webacl init --owner https://alice.pod/card#me ./resource.ttl
+npx wchmod init --owner https://alice.pod/card#me ./resource.ttl
 ```
 
 ## Permission Modes
@@ -53,7 +53,7 @@ npx webacl init --owner https://alice.pod/card#me ./resource.ttl
 
 ```js
 import { readAcl, writeAcl, initAcl, parseAcl, serializeAcl,
-         formatAcl, resolveMode, resolveAgent, AclDoc } from 'webacl'
+         formatAcl, resolveMode, resolveAgent, AclDoc } from 'wchmod'
 
 // Read existing ACL
 const { doc, aclPath } = await readAcl('./resource')
@@ -85,28 +85,28 @@ console.log(formatAcl(doc, './resource', './resource.acl'))
 ### Set up a public website directory
 
 ```bash
-webacl init --owner https://me.pod/card#me -d ./public/
-webacl +r public -d ./public/
+wchmod init --owner https://me.pod/card#me -d ./public/
+wchmod +r public -d ./public/
 ```
 
 ### Create an append-only inbox
 
 ```bash
-webacl init --owner https://me.pod/card#me -d ./inbox/
-webacl +a authenticated -d ./inbox/
+wchmod init --owner https://me.pod/card#me -d ./inbox/
+wchmod +a authenticated -d ./inbox/
 ```
 
 ### Grant team access to shared docs
 
 ```bash
-webacl init --owner https://me.pod/card#me ./docs/
-webacl +rw group:https://me.pod/groups#Team ./docs/
+wchmod init --owner https://me.pod/card#me ./docs/
+wchmod +rw group:https://me.pod/groups#Team ./docs/
 ```
 
 ### Remove all public access
 
 ```bash
-webacl -rwac public ./private/secrets.ttl
+wchmod -rwac public ./private/secrets.ttl
 ```
 
 ## Specification

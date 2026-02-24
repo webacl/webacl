@@ -26,7 +26,7 @@ describe('CLI integration', () => {
 
   it('--version prints version', async () => {
     const { stdout } = await run('--version')
-    assert.ok(stdout.includes('0.0.1'))
+    assert.ok(stdout.includes('0.0.2'))
   })
 
   it('--help prints usage', async () => {

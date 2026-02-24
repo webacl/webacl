@@ -7,15 +7,15 @@ import { serializeAcl } from './lib/turtle-serializer.js'
 import { formatAcl } from './lib/format.js'
 import { WebAclError, UsageError } from './lib/errors.js'
 
-const VERSION = '0.0.1'
+const VERSION = '0.0.2'
 
-const USAGE = `webacl — chmod for Solid Web Access Control
+const USAGE = `wchmod — chmod for Solid Web Access Control
 
 Usage:
-  webacl +<modes> <agent> <resource>    Grant permissions
-  webacl -<modes> <agent> <resource>    Revoke permissions
-  webacl ls <resource>                  Show current ACL
-  webacl init <resource>                Create initial .acl
+  wchmod +<modes> <agent> <resource>    Grant permissions
+  wchmod -<modes> <agent> <resource>    Revoke permissions
+  wchmod ls <resource>                  Show current ACL
+  wchmod init <resource>                Create initial .acl
 
 Modes:
   r = Read    w = Write    a = Append    c = Control
@@ -36,11 +36,11 @@ Options:
   --version, -v     Show version
 
 Examples:
-  webacl +r public ./blog/post.ttl
-  webacl +rw https://alice.pod/card#me ./private/notes.ttl
-  webacl -w public ./data/
-  webacl ls ./blog/post.ttl
-  webacl init --owner https://alice.pod/card#me ./blog/`
+  wchmod +r public ./blog/post.ttl
+  wchmod +rw https://alice.pod/card#me ./private/notes.ttl
+  wchmod -w public ./data/
+  wchmod ls ./blog/post.ttl
+  wchmod init --owner https://alice.pod/card#me ./blog/`
 
 function parseCommand (argv) {
   // Extract chmod-like token (+rw, -r, etc.) before parseArgs sees it
@@ -98,7 +98,7 @@ function parseCommand (argv) {
     const letters = chmodToken.slice(1)
 
     if (positionals.length < 2) {
-      throw new UsageError(`Usage: webacl ${chmodToken} <agent> <resource>`)
+      throw new UsageError(`Usage: wchmod ${chmodToken} <agent> <resource>`)
     }
 
     const agent = resolveAgent(positionals[0])
@@ -119,12 +119,12 @@ function parseCommand (argv) {
   if (!sub) throw new UsageError('No command given. Use --help for usage.')
 
   if (sub === 'ls') {
-    if (!positionals[1]) throw new UsageError('Usage: webacl ls <resource>')
+    if (!positionals[1]) throw new UsageError('Usage: wchmod ls <resource>')
     return { type: 'ls', resource: positionals[1], ...opts }
   }
 
   if (sub === 'init') {
-    if (!positionals[1]) throw new UsageError('Usage: webacl init <resource>')
+    if (!positionals[1]) throw new UsageError('Usage: wchmod init <resource>')
     return { type: 'init', resource: positionals[1], ...opts }
   }
 
@@ -203,7 +203,7 @@ async function execute (cmd) {
       break
 
     case 'version':
-      process.stdout.write(`webacl ${VERSION}\n`)
+      process.stdout.write(`wchmod ${VERSION}\n`)
       break
   }
 }
@@ -214,11 +214,11 @@ async function main () {
     await execute(cmd)
   } catch (err) {
     if (err instanceof WebAclError) {
-      process.stderr.write(`webacl: ${err.message}\n`)
+      process.stderr.write(`wchmod: ${err.message}\n`)
       process.exitCode = err.exitCode
       return
     }
-    process.stderr.write(`webacl: ${err.message}\n`)
+    process.stderr.write(`wchmod: ${err.message}\n`)
     process.exitCode = 127
   }
 }

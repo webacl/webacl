@@ -1,37 +1,37 @@
-# webacl
+# wchmod
 
 chmod for [Solid Web Access Control](https://webacl.github.io/) — manage `.acl` files from the command line.
 
 ## Install
 
 ```bash
-npm install -g webacl
+npm install -g wchmod
 ```
 
 Or use directly with npx:
 
 ```bash
-npx webacl +r public ./resource
+npx wchmod +r public ./resource
 ```
 
 ## Usage
 
 ```bash
 # Grant permissions
-webacl +r public ./blog/post.ttl          # public read
-webacl +rw https://alice.pod/card#me ./f   # agent read+write
-webacl +a authenticated ./inbox/           # authenticated append
-webacl +c https://bob.pod/card#me ./data   # agent control
+wchmod +r public ./blog/post.ttl          # public read
+wchmod +rw https://alice.pod/card#me ./f   # agent read+write
+wchmod +a authenticated ./inbox/           # authenticated append
+wchmod +c https://bob.pod/card#me ./data   # agent control
 
 # Revoke permissions
-webacl -w public ./data/                   # remove public write
-webacl -r https://alice.pod/card#me ./f    # remove agent read
+wchmod -w public ./data/                   # remove public write
+wchmod -r https://alice.pod/card#me ./f    # remove agent read
 
 # List current ACL
-webacl ls ./blog/post.ttl
+wchmod ls ./blog/post.ttl
 
 # Create initial .acl
-webacl init --owner https://alice.pod/card#me ./blog/
+wchmod init --owner https://alice.pod/card#me ./blog/
 ```
 
 ## Modes
@@ -65,7 +65,7 @@ webacl init --owner https://alice.pod/card#me ./blog/
 
 ```js
 import { readAcl, writeAcl, initAcl, parseAcl, serializeAcl,
-         formatAcl, resolveMode, resolveAgent, AclDoc } from 'webacl'
+         formatAcl, resolveMode, resolveAgent, AclDoc } from 'wchmod'
 
 // Read an ACL
 const { doc, aclPath } = await readAcl('./resource')
