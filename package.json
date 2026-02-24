@@ -1,5 +1,5 @@
 {
-  "name": "webacl",
+  "name": "wchmod",
   "version": "0.0.1",
   "description": "chmod for Solid Web Access Control — manage .acl files from the command line",
   "type": "module",
